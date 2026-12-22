@@ -204,8 +204,8 @@ function isNo(answer: string): boolean {
 // ---------------------------------------------------------------
 // Model picker — list-of-choices replacement for the previous
 // free-form `prompt("Which model?", default)`. Non-technical users
-// have no way to know that "Opus 4.7" is canonically
-// `claude-opus-4-7` (no space, hyphenated); typing the human-
+// have no way to know that "Opus 5.6" is canonically
+// `claude-opus-5-6` (no space, hyphenated); typing the human-
 // readable name silently writes a broken model id that only
 // surfaces at cycle time. Lists let users pick by number with a
 // recommended default highlighted. The "Custom" option is the
@@ -219,10 +219,14 @@ interface ModelChoice {
 
 const CLAUDE_MODELS: ModelChoice[] = [
   {
-    id: "claude-opus-4-7",
+    id: "claude-opus-5-6",
     description:
-      "Highest capability. Recommended default — best signal-per-cycle, especially on flat-rate Max plans where you're not metering tokens.",
+      "Most capable Opus. Recommended default — best signal-per-cycle, especially on flat-rate Max plans where you're not metering tokens. Requires 30-day data retention.",
     recommended: true,
+  },
+  {
+    id: "claude-opus-4-7",
+    description: "Previous default. Pick it to keep existing behavior.",
   },
   {
     id: "claude-sonnet-4-6",

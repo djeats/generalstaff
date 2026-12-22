@@ -249,12 +249,12 @@ describe("stepProvider", () => {
   it("writes the selected claude model when user picks a number from the list", async () => {
     const rootDir = join(FIXTURE_ROOT, "claude-numbered");
     mkdirSync(rootDir, { recursive: true });
-    // CLAUDE_MODELS order: 1 = opus-4-7 (recommended), 2 = sonnet-4-6,
-    // 3 = haiku-4-5, 4 = Custom. Pick "2" -> sonnet-4-6.
+    // CLAUDE_MODELS order: 1 = opus-5-6 (recommended), 2 = opus-4-7,
+    // 3 = sonnet-4-6, 4 = haiku-4-5, 5 = Custom. Pick "3" -> sonnet-4-6.
     const io = scriptedIO([
       "claude", // provider kind
       "1", // subscription auth
-      "2", // model choice -> sonnet
+      "3", // model choice -> sonnet
     ]);
 
     const result = await stepProvider(io.promptFn, io.writeFn, rootDir, {
@@ -271,11 +271,11 @@ describe("stepProvider", () => {
     const rootDir = join(FIXTURE_ROOT, "claude-default-model");
     mkdirSync(rootDir, { recursive: true });
     // Empty string at the picker -> default -> recommended idx + 1.
-    // Recommended in CLAUDE_MODELS is opus-4-7 (idx 0), so "1".
+    // Recommended in CLAUDE_MODELS is opus-5-6 (idx 0), so "1".
     const io = scriptedIO([
       "claude", // provider kind
       "1", // subscription auth
-      "", // accept default at model picker -> opus-4-7
+      "", // accept default at model picker -> opus-5-6
     ]);
 
     const result = await stepProvider(io.promptFn, io.writeFn, rootDir, {
@@ -283,17 +283,17 @@ describe("stepProvider", () => {
     });
     expect(result.ok).toBe(true);
     const content = readFileSync(join(rootDir, "provider_config.yaml"), "utf8");
-    expect(content).toContain("model: claude-opus-4-7");
+    expect(content).toContain("model: claude-opus-5-6");
   });
 
   it("accepts a custom model id when user picks the Custom option", async () => {
     const rootDir = join(FIXTURE_ROOT, "claude-custom-model");
     mkdirSync(rootDir, { recursive: true });
-    // 4 of 4 = Custom (CLAUDE_MODELS has 3 entries + Custom slot).
+    // 5 of 5 = Custom (CLAUDE_MODELS has 4 entries + Custom slot).
     const io = scriptedIO([
       "claude",
       "1", // subscription
-      "4", // Custom
+      "5", // Custom
       "claude-experimental-2026-may", // typed ID
     ]);
 
