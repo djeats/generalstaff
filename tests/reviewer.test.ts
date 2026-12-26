@@ -27,6 +27,7 @@ describe("buildClaudeReviewerArgs", () => {
     expect(args).toEqual([
       "-p",
       "--allowedTools", "Read,Grep,Glob",
+      "--disallowedTools", "Agent(advisor),Agent(builder),Agent(planner),Agent(specialist)",
       "--output-format", "text",
       "--model", "claude-test",
     ]);

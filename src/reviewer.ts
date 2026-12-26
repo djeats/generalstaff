@@ -163,6 +163,8 @@ export function buildClaudeReviewerArgs(model?: string): string[] {
   const args = [
     "-p",
     "--allowedTools", "Read,Grep,Glob",
+    // Personal subagents on the host would add unreviewed cost to a cycle.
+    "--disallowedTools", "Agent(advisor),Agent(builder),Agent(planner),Agent(specialist)",
     "--output-format", "text",
   ];
   if (model) args.push("--model", model);

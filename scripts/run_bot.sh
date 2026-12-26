@@ -141,6 +141,7 @@ fi
 
 claude -p "$SEED_PROMPT" \
   --allowedTools "Read,Write,Edit,Bash,Grep,Glob" \
+  --disallowedTools "Agent(advisor),Agent(builder),Agent(planner),Agent(specialist)" \
   --dangerously-skip-permissions \
   --mcp-config '{"mcpServers":{}}' \
   --strict-mcp-config \

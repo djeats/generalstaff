@@ -557,6 +557,7 @@ describe("runBootstrap", () => {
     expect(script).toContain("bun test && bun x tsc --noEmit");
     expect(script).toContain("hands_off.yaml");
     expect(script).toContain("--allowedTools");
+    expect(script).toContain('--disallowedTools "Agent(advisor),Agent(builder),Agent(planner),Agent(specialist)"');
 
     // Regression guard: the old template was a bare `claude -p
     // --dangerously-skip-permissions` with no prompt body. Make sure

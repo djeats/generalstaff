@@ -70,7 +70,7 @@ LOG_FILE="${SPAWN_DIR}/log/claude-p.log"
 
 (
   # Run claude -p, capture output
-  if claude -p "$(cat "$PROMPT_FILE")" > "$RESULT_FILE" 2> "$LOG_FILE"; then
+  if claude -p "$(cat "$PROMPT_FILE")" --disallowedTools "Agent(advisor),Agent(builder),Agent(planner),Agent(specialist)" > "$RESULT_FILE" 2> "$LOG_FILE"; then
     EXIT_CODE=0
     STATE="complete"
   else

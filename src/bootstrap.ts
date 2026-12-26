@@ -225,6 +225,7 @@ After committing one task, do NOT pick another in the same invocation —
 the dispatcher will start a fresh cycle for the next task.
 " \\
   --allowedTools "Read,Write,Edit,Bash,Grep,Glob" \\
+  --disallowedTools "Agent(advisor),Agent(builder),Agent(planner),Agent(specialist)" \\
   --output-format text
 
 echo ""
